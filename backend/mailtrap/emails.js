@@ -5,7 +5,7 @@ const { NOTIFICATION_TEMPLATE_KEYS } = require('../helpers/notificationTemplates
 
 // Utility function to get the correct frontend URL
 const getFrontendUrl = () => {
-    return process.env.FRONTEND_URL || 'https://www.wifmart.com';
+    return process.env.FRONTEND_URL || 'https://www.teepec.com';
 };
 
 const logMailSend = (tag, mailOptions) => {
@@ -74,7 +74,7 @@ const sendWelcomeEmail = async (email, name = 'there', options = {}) => {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to Wifmart!</title>
+  <title>Welcome to Teepec!</title>
   <style>
     body { font-family: 'Inter', Arial, sans-serif; line-height: 1.6; color: #0f172a; max-width: 600px; margin: 0 auto; padding: 20px; background: #f8fafc; }
     .container { background: white; padding: 30px; border-radius: 0; border: 1px solid #e2e8f0; }
@@ -88,13 +88,13 @@ const sendWelcomeEmail = async (email, name = 'there', options = {}) => {
   <div class="container">
     <div class="header">
       <div class="welcome-icon">🎉</div>
-      <h1>Welcome to Wifmart!</h1>
+      <h1>Welcome to Teepec!</h1>
       <p>Be Confident... Your journey to the best fashion, gadgets, and electronics starts here.</p>
     </div>
 
     <h2>${personalizedGreeting}</h2>
 
-    <p>Thank you for joining the Wifmart community! We're thrilled to have you with us.</p>
+    <p>Thank you for joining the Teepec community! We're thrilled to have you with us.</p>
 
     <p>Here's what you can do to get started:</p>
 
@@ -111,11 +111,11 @@ const sendWelcomeEmail = async (email, name = 'there', options = {}) => {
 
     <p>If you have any questions, feel free to reach out to our support team. We're here to help!</p>
 
-    <p>Welcome aboard,<br>The Wifmart Team</p>
+    <p>Welcome aboard,<br>The Teepec Team</p>
   </div>
 
   <div class="footer">
-    <p>This is an automated welcome message from Wifmart. Please do not reply to this email.</p>
+    <p>This is an automated welcome message from Teepec. Please do not reply to this email.</p>
   </div>
 </body>
 </html>`;
@@ -123,7 +123,7 @@ const sendWelcomeEmail = async (email, name = 'there', options = {}) => {
         const mailOptions = {
             from: `"${sender.name}" <${sender.email}>`,
             to: email,
-            subject: "🎉 Welcome to Wifmart - Your Shopping Journey Begins!",
+            subject: "🎉 Welcome to Teepec - Your Shopping Journey Begins!",
             html,
         };
 
@@ -251,7 +251,7 @@ const sendUserOrderReceivedEmail = async (userEmail, payload) => {
         const mailOptions = {
             from: `"${sender.name}" <${sender.email}>`,
             to: userEmail,
-            subject: "Order Received - Wifmart",
+            subject: "Order Received - Teepec",
             html,
         };
 
@@ -275,7 +275,7 @@ const sendUserOrderConfirmationEmail = async (userEmail, orderId, options = {}) 
         const mailOptions = {
             from: `"${sender.name}" <${sender.email}>`,
             to: userEmail,
-            subject: "Order Confirmed! - Wifmart",
+            subject: "Order Confirmed! - Teepec",
             html,
         };
 
@@ -311,7 +311,7 @@ const sendPaymentSuccessEmail = async (userEmail, paymentData) => {
         const mailOptions = {
             from: `"${sender.name}" <${sender.email}>`,
             to: userEmail,
-            subject: "Payment Successful - Wifmart",
+            subject: "Payment Successful - Teepec",
             html,
         };
 
@@ -336,7 +336,7 @@ const sendPaymentSuccessNotificationToAdmin = async (paymentData) => {
 
     // Fallback to a default admin email if none configured
     if (adminRecipients.length === 0) {
-        adminRecipients.push('admin@wifmart.com');
+        adminRecipients.push('admin@teepec.com');
     }
 
     const orderDetails = paymentData.orderId ? `
@@ -357,7 +357,7 @@ const sendPaymentSuccessNotificationToAdmin = async (paymentData) => {
     const mailOptions = {
             from: `"${sender.name}" <${sender.email}>`,
             to: adminRecipients.join(', '),
-            subject: `New Payment Received - ₦${paymentData.amount} | Wifmart`,
+            subject: `New Payment Received - ₦${paymentData.amount} | Teepec`,
             html,
         };
 
@@ -407,7 +407,7 @@ const sendOrderStatusUpdateEmail = async (userEmail, orderData, options = {}) =>
         const mailOptions = {
             from: `"${sender.name}" <${sender.email}>`,
             to: userEmail,
-            subject: `Order Status Update - ${orderData.status} | Wifmart`,
+            subject: `Order Status Update - ${orderData.status} | Teepec`,
             html,
         };
 
@@ -494,7 +494,7 @@ const sendOrderDeliveredEmail = async (userEmail, orderId, options = {}) => {
         const mailOptions = {
             from: `"${sender.name}" <${sender.email}>`,
             to: userEmail,
-            subject: "Your Order has been Delivered! - Wifmart",
+            subject: "Your Order has been Delivered! - Teepec",
             html,
         };
 

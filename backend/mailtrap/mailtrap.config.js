@@ -30,7 +30,7 @@ const transporter = nodemailer.createTransport({
 });
 
 // Use either MAILTRAP_FROM_EMAIL or MAILTRAP_FROM
-const fromEmail = process.env.MAILTRAP_FROM_EMAIL || process.env.MAILTRAP_FROM || "noreply@wifmart.com";
+const fromEmail = process.env.MAILTRAP_FROM_EMAIL || process.env.MAILTRAP_FROM || "noreply@teepec.com";
 
 // Log mail configuration summary (safe, no secrets)
 try {
@@ -75,7 +75,7 @@ if (user && pass) {
 
 const sender = {
     email: fromEmail,
-    name: "Wifmart",
+    name: "Teepec",
 };
 
 module.exports = { transporter, sender };

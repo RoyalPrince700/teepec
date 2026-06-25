@@ -19,7 +19,7 @@ const VERIFICATION_EMAIL_TEMPLATE = `
     <p>Enter this code on the verification page to complete your registration.</p>
     <p>This code will expire in 15 minutes for security reasons.</p>
     <p>If you didn't create an account with us, please ignore this email.</p>
-    <p>Best regards,<br>The Wifmart Team</p>
+    <p>Best regards,<br>The Teepec Team</p>
   </div>
   <div style="text-align: center; margin-top: 20px; color: #64748b; font-size: 0.8em;">
     <p>This is an automated message, please do not reply to this email.</p>
@@ -50,7 +50,7 @@ const PASSWORD_RESET_SUCCESS_TEMPLATE = `
     </div>
     <p>If you did not initiate this password reset, please contact our support team immediately.</p>
     <p>Thank you for helping us keep your account secure.</p>
-    <p>Best regards,<br>The Wifmart Team</p>
+    <p>Best regards,<br>The Teepec Team</p>
   </div>
   <div style="text-align: center; margin-top: 20px; color: #64748b; font-size: 0.8em;">
     <p>This is an automated message, please do not reply to this email.</p>
@@ -79,7 +79,7 @@ const PASSWORD_RESET_REQUEST_TEMPLATE = `
       <a href="{resetURL}" style="background-color: #f59e0b; color: #000000; padding: 12px 20px; text-decoration: none; border-radius: 0; font-weight: bold; text-transform: uppercase; letter-spacing: 0.05em;">Reset Password</a>
     </div>
     <p>This link will expire in 1 hour for security reasons.</p>
-    <p>Best regards,<br>The Wifmart Team</p>
+    <p>Best regards,<br>The Teepec Team</p>
   </div>
   <div style="text-align: center; margin-top: 20px; color: #64748b; font-size: 0.8em;">
     <p>This is an automated message, please do not reply to this email.</p>
@@ -145,11 +145,11 @@ const ORDER_RECEIVED_EMAIL_TEMPLATE = `
 
     <p>If you have any questions, feel free to contact our support team.</p>
 
-    <p>Best regards,<br>The Wifmart Team</p>
+    <p>Best regards,<br>The Teepec Team</p>
   </div>
 
   <div class="footer">
-    <p>This is an automated message from Wifmart. Please do not reply to this email.</p>
+    <p>This is an automated message from Teepec. Please do not reply to this email.</p>
   </div>
 </body>
 </html>
@@ -191,11 +191,11 @@ const ORDER_CONFIRMATION_EMAIL_TEMPLATE = `
 
     <p>We will notify you again once your order has been shipped!</p>
 
-    <p>Best regards,<br>The Wifmart Team</p>
+    <p>Best regards,<br>The Teepec Team</p>
   </div>
 
   <div class="footer">
-    <p>This is an automated message from Wifmart. Please do not reply to this email.</p>
+    <p>This is an automated message from Teepec. Please do not reply to this email.</p>
   </div>
 </body>
 </html>
@@ -244,11 +244,11 @@ const PAYMENT_SUCCESS_EMAIL_TEMPLATE = `
     <p>Thank you for your payment! Your order is now being processed.</p>
     <p>You will receive updates on your order status via email and in-app notifications.</p>
 
-    <p>Best regards,<br>The Wifmart Team</p>
+    <p>Best regards,<br>The Teepec Team</p>
   </div>
 
   <div class="footer">
-    <p>This is an automated message from Wifmart. Please do not reply to this email.</p>
+    <p>This is an automated message from Teepec. Please do not reply to this email.</p>
   </div>
 </body>
 </html>
@@ -299,7 +299,7 @@ const ORDER_NOTIFICATION_TEMPLATE = `
     <strong>Total:</strong> {total}
   </p>
 
-  <p style="color:#64748b; font-size: 12px;">This message was sent automatically by Wifmart backend.</p>
+  <p style="color:#64748b; font-size: 12px;">This message was sent automatically by Teepec backend.</p>
 </body>
 </html>
 `;
@@ -310,7 +310,7 @@ const ORDER_STATUS_UPDATE_EMAIL_TEMPLATE = `
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Order Status Update - Wifmart</title>
+  <title>Order Status Update - Teepec</title>
   <style>
     body { font-family: 'Inter', Arial, sans-serif; line-height: 1.6; color: #0f172a; max-width: 600px; margin: 0 auto; padding: 20px; background: #f8fafc; }
     .container { background: white; padding: 30px; border-radius: 0; border: 1px solid #e2e8f0; }
@@ -353,12 +353,12 @@ const ORDER_STATUS_UPDATE_EMAIL_TEMPLATE = `
 
     <p>If you have any questions about your order, please don't hesitate to contact our support team.</p>
 
-    <p>Best regards,<br>The Wifmart Team</p>
+    <p>Best regards,<br>The Teepec Team</p>
   </div>
 
   <div class="footer">
-    <p>This is an automated message from Wifmart. Please do not reply to this email.</p>
-    <p>Need help? Contact us at <a href="mailto:support@wifmart.com">support@wifmart.com</a></p>
+    <p>This is an automated message from Teepec. Please do not reply to this email.</p>
+    <p>Need help? Contact us at <a href="mailto:support@teepec.com">support@teepec.com</a></p>
   </div>
 </body>
 </html>
@@ -385,14 +385,14 @@ const ORDER_DELIVERED_THANK_YOU_TEMPLATE = `
     <div class="header">
       <div class="welcome-icon">🎁</div>
       <h1>Order Delivered!</h1>
-      <p>Thank you for shopping with Wifmart</p>
+      <p>Thank you for shopping with Teepec</p>
     </div>
 
     <h2>Hi there!</h2>
 
     <p>We are thrilled to let you know that your order <strong>#{orderId}</strong> has been successfully delivered!</p>
 
-    <p>We hope you love your new purchase. At Wifmart, we strive to bring you the best in fashion, gadgets, and electronics, and we're so glad you chose us.</p>
+    <p>We hope you love your new purchase. At Teepec, we strive to bring you the best in fashion, gadgets, and electronics, and we're so glad you chose us.</p>
 
     <div style="background: #F8FAFC; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #F97316;">
       <h4 style="margin-top: 0; color: #0F172A;">How did we do?</h4>
@@ -405,11 +405,11 @@ const ORDER_DELIVERED_THANK_YOU_TEMPLATE = `
 
     <p>If there are any issues with your order, please reply to this email or contact our support team. We're always here to help.</p>
 
-    <p>Thank you once again,<br>The Wifmart Team</p>
+    <p>Thank you once again,<br>The Teepec Team</p>
   </div>
 
   <div class="footer">
-    <p>This is an automated message from Wifmart. Please do not reply to this email.</p>
+    <p>This is an automated message from Teepec. Please do not reply to this email.</p>
   </div>
 </body>
 </html>
