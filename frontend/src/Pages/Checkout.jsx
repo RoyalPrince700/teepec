@@ -200,13 +200,6 @@ const Checkout = () => {
       const encodedMessage = encodeURIComponent(message);
       const whatsappUrl = `https://wa.me/2348138932251?text=${encodedMessage}`;
 
-      if (!user) {
-        clearLocalCart();
-        toast.success('Redirecting to WhatsApp to complete your order...');
-        window.location.href = whatsappUrl;
-        return;
-      }
-
       const response = await fetch(SummaryApi.checkout.url, {
         method: SummaryApi.checkout.method,
         credentials: 'include',
@@ -216,6 +209,13 @@ const Checkout = () => {
 
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'Failed to process order');
+
+      if (!user) {
+        clearLocalCart();
+        toast.success('Your order has been placed! Redirecting to WhatsApp...');
+        window.location.href = whatsappUrl;
+        return;
+      }
 
       toast.success('Your order has been recorded! Redirecting to WhatsApp...');
       fetchUserAddToCart().catch((error) => {

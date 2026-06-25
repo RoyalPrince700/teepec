@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 const authToken = require('../middleware/authToken');
+const optionalAuthToken = require('../middleware/optionalAuthToken');
 const requireRole = require('../middleware/requireRole');
 
 const userSignInController = require('../controller/user/userSignIn');
@@ -163,7 +164,7 @@ router.post("/sub-category-product", getSubCategoryWiseProduct);
 router.post("/hot-deal-product", getHotDealWiseProduct);
 router.post("/product-status", getProductStatusWise);
 router.post("/product-details", getProductDetails);
-router.post('/checkout', authToken, createCheckout); // Create checkout
+router.post('/checkout', optionalAuthToken, createCheckout); // Create checkout (guest or signed-in)
 router.post('/notify-admins-order', notifyAdminsOnOrder);
 router.post('/contact-us', contactUsController);
 // User add to cart

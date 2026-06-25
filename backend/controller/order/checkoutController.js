@@ -5,11 +5,13 @@ const UserModel = require('../../models/userModel'); // Import user model to fet
 const { sendUserOrderReceivedEmail, sendOrderNotificationEmail } = require('../../mailtrap/emails'); // Import email function
 
 const runCheckoutSideEffects = async ({ savedCheckout, userId, name }) => {
-  try {
-    console.log('Clearing cart for user:', userId);
-    await addToCartModel.deleteMany({ userId });
-  } catch (error) {
-    console.error('[CHECKOUT] ❌ Error clearing cart:', error);
+  if (userId) {
+    try {
+      console.log('Clearing cart for user:', userId);
+      await addToCartModel.deleteMany({ userId });
+    } catch (error) {
+      console.error('[CHECKOUT] ❌ Error clearing cart:', error);
+    }
   }
 
   try {
@@ -114,7 +116,7 @@ const createCheckout = async (req, res) => {
       totalPrice,
       paymentMethod,
       note: note || '',
-      userId: req.userId, // Ensure userId is included
+      userId: req.userId || null,
     });
 
     const savedCheckout = await newCheckout.save();
