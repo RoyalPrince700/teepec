@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import SUCCESSIMAGE from '../assets/success.gif'
+import { FaCircleCheck } from 'react-icons/fa6'
 import { Link, useLocation } from 'react-router-dom'
 import SummaryApi from '../common'
 import { toast } from 'react-toastify'
@@ -54,10 +54,7 @@ const Success = () => {
 
   return (
     <div className=' w-full m-2 pt-8 max-w-md mx-auto flex justify-center flex-col items-center'>
-      <img src={SUCCESSIMAGE}
-
-        width={250} height={150}
-        className='mix-blend-multiply' alt="success" />
+      <FaCircleCheck className='text-green-600' size={120} aria-hidden />
 
       <p className='text-green-600 font-bold text-xl'>
         {loading ? "Verifying Payment..." : "Payment Successful"}

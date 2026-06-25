@@ -11,5 +11,5 @@ jobs:
     steps:
       - name: Ping Render backend
         env:
-          RENDER_URL: https://preorder-g9ne.onrender.com
+          RENDER_URL: https://teepec.onrender.com
         run: curl --fail --silent --show-error --max-time 30 "$RENDER_URL"

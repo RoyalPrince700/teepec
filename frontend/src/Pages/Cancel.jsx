@@ -1,14 +1,11 @@
 import React from 'react'
-import CANCELIMAGE from '../assets/cancelnew.jpg'
+import { MdCancel } from 'react-icons/md'
 import { Link } from 'react-router-dom'
 
 const Cancel = () => {
     return (
         <div  className=' w-full m-2 max-w-md mx-auto flex justify-center flex-col items-center'>
-                <img src={CANCELIMAGE}
-                
-                width={250} height={150}
-               className='mix-blend-multiply' />
+                <MdCancel className='text-red-600' size={120} aria-hidden />
                
                   <p className='text-red-600 font-bold text-xl'
                   >Payment Cancel</p>

@@ -1,5 +1,5 @@
 import React from 'react'
-import heroImg from '../assets/shoe-hero.jpg'
+import { GiRunningShoe } from 'react-icons/gi'
 
 const HeroShoe = () => {
   return (
@@ -21,7 +21,9 @@ const HeroShoe = () => {
         </div>
 
         {/* HERO RIGHT SIDE  */}
-        <img className='w-full sm:w-1/2 object-cover' src={heroImg} alt='Latest Arrivals'/>
+        <div className='w-full sm:w-1/2 flex items-center justify-center bg-slate-100 min-h-[240px]'>
+          <GiRunningShoe className='text-slate-400' size={160} aria-hidden />
+        </div>
       </div>
     </div>
   )
