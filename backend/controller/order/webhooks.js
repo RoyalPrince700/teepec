@@ -1,6 +1,7 @@
 const flw = require('../../config/flutterwave');
 const secretHash = flw.secretHash;
 const addToCartModel = require('../../models/cartProduct');
+const checkoutModel = require('../../models/checkoutModel');
 const orderModel = require('../../models/orderProductModel');
 const UserModel = require('../../models/userModel');
 const { sendPaymentSuccessEmail, sendPaymentSuccessNotificationToAdmin } = require('../../mailtrap/emails');
@@ -45,6 +46,47 @@ const webhooks = async (request, response) => {
             }
 
             const paymentId = (transactionData.id || transactionId).toString();
+            const orderUserId = meta.userId || transactionData.meta?.userId || null;
+            const normalizedUserId = orderUserId === '' ? null : orderUserId;
+
+            const existingCheckout = await checkoutModel.findOne({
+                $or: [
+                    { 'paymentDetails.paymentId': paymentId },
+                    { 'paymentDetails.tx_ref': transactionData.tx_ref },
+                ],
+            });
+
+            if (existingCheckout) {
+                return response.status(200).json({
+                    success: true,
+                    message: 'Webhook already processed',
+                });
+            }
+
+            const cartItemsForCheckout = productDetails.map((item) => ({
+                productId: item.productId,
+                quantity: item.quantity,
+                price: item.price,
+            }));
+
+            await checkoutModel.create({
+                name: meta.name || transactionData.customer?.name,
+                number: meta.number || transactionData.customer?.phone_number,
+                address: meta.address || 'N/A',
+                note: meta.note || '',
+                cartItems: cartItemsForCheckout,
+                totalPrice: transactionData.amount || payload.data?.amount,
+                paymentMethod: transactionData.payment_type || 'Flutterwave',
+                status: 'Paid',
+                adminConfirmed: true,
+                userId: normalizedUserId,
+                paymentDetails: {
+                    paymentId,
+                    tx_ref: transactionData.tx_ref,
+                    payment_method_type: transactionData.payment_type || 'card',
+                    payment_status: transactionData.status || 'successful',
+                },
+            });
 
             const existingOrder = await orderModel.findOne({
                 'paymentDetails.paymentId': paymentId,
@@ -60,7 +102,7 @@ const webhooks = async (request, response) => {
             const orderDetails = {
                 productDetails,
                 email: transactionData.customer?.email || payload.data?.customer?.email,
-                userId: meta.userId || transactionData.meta?.userId,
+                userId: normalizedUserId,
                 paymentDetails: {
                     paymentId,
                     payment_method_type: transactionData.payment_type || 'card',
@@ -72,8 +114,8 @@ const webhooks = async (request, response) => {
 
             const saveOrder = await new orderModel(orderDetails).save();
 
-            if (saveOrder?._id && meta.userId) {
-                await addToCartModel.deleteMany({ userId: meta.userId });
+            if (saveOrder?._id && normalizedUserId) {
+                await addToCartModel.deleteMany({ userId: normalizedUserId });
             }
 
             try {

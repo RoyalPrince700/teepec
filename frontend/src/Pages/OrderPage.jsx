@@ -41,8 +41,13 @@ const OrderPage = () => {
 
       const responseData = await response.json()
       if (responseData.success) {
-        const confirmedOrders = (responseData.data || []).filter(order => order.adminConfirmed)
-        setData(confirmedOrders)
+        const visibleOrders = (responseData.data || []).filter(
+          (order) =>
+            order.adminConfirmed ||
+            order.status === 'Paid' ||
+            order.paymentDetails?.payment_status === 'successful'
+        )
+        setData(visibleOrders)
       } else {
         if (responseData.error && !user) {
           navigate('/login')
@@ -101,7 +106,7 @@ const OrderPage = () => {
           My Orders
         </h1>
         <p className="mt-4 text-xs font-bold uppercase tracking-widest text-slate-500">
-          Track your preorder status and delivery history.
+          Track your orders and delivery history.
         </p>
       </div>
 

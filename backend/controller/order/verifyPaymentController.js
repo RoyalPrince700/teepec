@@ -164,6 +164,8 @@ const verifyPaymentController = async (request, response) => {
         }
 
         const meta = transactionData.meta || {};
+        const orderUserId = meta.userId || request.userId || null;
+        const normalizedUserId = orderUserId === '' ? null : orderUserId;
 
         let cartItemsForCheckout = [];
         if (meta.cartItems) {
@@ -172,6 +174,7 @@ const verifyPaymentController = async (request, response) => {
                 cartItemsForCheckout = parsedCartItems.map((item) => ({
                     productId: item.productId,
                     quantity: item.quantity,
+                    price: item.price,
                 }));
             } catch (err) {
                 console.error('Error parsing cartItems:', err);
@@ -187,7 +190,8 @@ const verifyPaymentController = async (request, response) => {
             totalPrice: transactionData.amount,
             paymentMethod: transactionData.payment_type || 'Flutterwave',
             status: 'Paid',
-            userId: meta.userId || request.userId || null,
+            adminConfirmed: true,
+            userId: normalizedUserId,
             paymentDetails: {
                 paymentId: transactionData.id.toString(),
                 tx_ref: transactionData.tx_ref,
@@ -201,7 +205,7 @@ const verifyPaymentController = async (request, response) => {
         const orderDetails = {
             productDetails: cartItemsForCheckout,
             email: transactionData.customer?.email,
-            userId: meta.userId || request.userId || null,
+            userId: normalizedUserId,
             paymentDetails: checkoutData.paymentDetails,
             shipping_options: [],
             totalAmount: transactionData.amount,
@@ -215,8 +219,8 @@ const verifyPaymentController = async (request, response) => {
             await new orderModel(orderDetails).save();
         }
 
-        if (savedCheckout?._id && (meta.userId || request.userId)) {
-            await addToCartModel.deleteMany({ userId: meta.userId || request.userId });
+        if (savedCheckout?._id && normalizedUserId) {
+            await addToCartModel.deleteMany({ userId: normalizedUserId });
         }
 
         try {
@@ -224,7 +228,7 @@ const verifyPaymentController = async (request, response) => {
                 savedCheckout,
                 transactionData,
                 meta,
-                userId: meta.userId || request.userId,
+                userId: normalizedUserId,
                 guestEmail: meta.email || transactionData.customer?.email,
                 cartItemsForCheckout,
             });
