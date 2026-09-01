@@ -29,7 +29,7 @@ async function forgotPassword(req, res) {
             console.log(`Reset token generated: ${resetToken}`);
 
             
-            const base = (process.env.FRONTEND_URL || 'https://www.wifmart.com').replace(/\/$/, '');
+            const base = (process.env.FRONTEND_URL || 'https://www.teepec.com').replace(/\/$/, '');
             await sendPasswordResetEmail(user.email, `${base}/reset-password/${resetToken}`);
         } catch (emailError) {
             console.error("Error sending password reset email:", emailError);

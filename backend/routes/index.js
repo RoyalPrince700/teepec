@@ -177,8 +177,8 @@ router.get("/search", searchProduct);
 router.post("/filter-product", filterProductController);
 router.get('/payondelivery-orders', authToken, getUserOrders);
 // Payment and order
-router.post("/process-payment", authToken, paymentController);
-router.post("/verify-payment", authToken, verifyPaymentController);
+router.post("/process-payment", optionalAuthToken, paymentController);
+router.post("/verify-payment", optionalAuthToken, verifyPaymentController);
 router.post("/webhook", webhooks);
 router.get("/order-list", authToken, orderController);
 

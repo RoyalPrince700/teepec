@@ -8,10 +8,9 @@ require('./config/passport');
 const router = require('./routes');
 
 const DEFAULT_ALLOWED_ORIGINS = [
-    'https://www.wifmart.com',
-    'https://wifmart.com',
-    'https://wifmart.vercel.app',
-    'https://preorder-g9ne.onrender.com',
+    'https://www.teepec.com',
+    'https://teepec.com',
+    'https://teepec.onrender.com',
     'http://localhost:5173',
     'http://localhost:3000',
     'http://localhost:8080'
@@ -111,7 +110,11 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 
-app.use(express.json());
+app.use(express.json({
+    verify: (req, res, buf) => {
+        req.rawBody = buf;
+    },
+}));
 app.use(cookieParser());
 app.use(passport.initialize());
 

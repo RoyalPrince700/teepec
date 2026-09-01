@@ -5,7 +5,7 @@ import SummaryApi from '../common';
 import displayNARCurrency from '../helpers/displayCurrency';
 import { toast } from 'react-toastify';
 import Context from '../context';
-import { clearLocalCart, toCartPageItems } from '../helpers/localAddToCart';
+import { toCartPageItems } from '../helpers/localAddToCart';
 
 const inputClass =
   'block w-full rounded-none border-2 border-slate-100 bg-slate-50 p-4 text-xs font-bold uppercase tracking-widest text-slate-950 outline-none transition-colors placeholder:text-slate-400 focus:border-orange-500';
@@ -13,7 +13,7 @@ const inputClass =
 const Checkout = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { authReady, fetchUserAddToCart } = useContext(Context);
+  const { authReady } = useContext(Context);
   const user = useSelector((state) => state?.user?.user);
 
   const initialCartItems = location.state?.cartItems || [];
@@ -31,6 +31,7 @@ const Checkout = () => {
 
   const [shippingDetails, setShippingDetails] = useState({
     name: '',
+    email: '',
     number: '',
     address: '',
     note: '',
@@ -42,6 +43,17 @@ const Checkout = () => {
     (sum, item) => sum + (item?.quantity || 1),
     0
   );
+
+  useEffect(() => {
+    if (user?.email) {
+      setShippingDetails((prev) => ({
+        ...prev,
+        email: prev.email || user.email,
+        name: prev.name || user.name || '',
+        number: prev.number || user.number || '',
+      }));
+    }
+  }, [user]);
 
   useEffect(() => {
     if (!authReady) return;
@@ -85,8 +97,14 @@ const Checkout = () => {
 
   const validateShippingDetails = () => {
     const phoneRegex = /^[0-9]{10,15}$/;
-    if (!shippingDetails.name || !shippingDetails.number || !shippingDetails.address) {
-      toast.error('Name, Phone Number, and Address are required.');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!shippingDetails.name || !shippingDetails.email || !shippingDetails.number || !shippingDetails.address) {
+      toast.error('Name, Email, Phone Number, and Address are required.');
+      return false;
+    }
+    if (!emailRegex.test(shippingDetails.email)) {
+      toast.error('Please enter a valid email address.');
       return false;
     }
     if (!phoneRegex.test(shippingDetails.number)) {
@@ -96,138 +114,32 @@ const Checkout = () => {
     return true;
   };
 
-  const handlePayOnDelivery = async () => {
+  const handleCheckout = async () => {
     if (!validateShippingDetails()) return;
 
-    try {
-      const payload = {
-        name: shippingDetails.name,
-        number: shippingDetails.number,
-        address: shippingDetails.address,
-        note: shippingDetails.note || '',
-        cartItems,
-        totalPrice: totalPrice,
-        paymentMethod: 'Pay on Delivery',
-      };
-
-      const response = await fetch(SummaryApi.checkout.url, {
-        method: SummaryApi.checkout.method,
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.message || 'Failed to process order');
-
-      toast.success('Your order has been placed successfully!');
-      await fetchUserAddToCart();
-      navigate('/order');
-    } catch (error) {
-      console.error('Error during Pay on Delivery:', error);
-      toast.error('Error processing your order. Please try again.');
-    }
-  };
-
-  // const handleFlutterwavePayment = async () => {
-  //   if (!validateShippingDetails()) return;
-  //
-  //   setIsLoading(true);
-  //   try {
-  //     const response = await fetch(SummaryApi.payment.url, {
-  //       method: SummaryApi.payment.method,
-  //       credentials: 'include',
-  //       headers: { 'Content-Type': 'application/json' },
-  //       body: JSON.stringify({
-  //         cartItems,
-  //         shippingDetails,
-  //       }),
-  //     });
-  //
-  //     const data = await response.json();
-  //
-  //     if (data.success && data.data?.link) {
-  //       window.location.href = data.data.link;
-  //     } else {
-  //       toast.error(data.message || 'Failed to initiate payment');
-  //       setIsLoading(false);
-  //     }
-  //   } catch (error) {
-  //     console.error('Error initiating Flutterwave payment:', error);
-  //     toast.error('Error processing payment. Please try again.');
-  //     setIsLoading(false);
-  //   }
-  // };
-
-  const handleWhatsAppCheckout = async () => {
-    if (!validateShippingDetails()) return;
-    
     setIsLoading(true);
     try {
-      const payload = {
-        name: shippingDetails.name,
-        number: shippingDetails.number,
-        address: shippingDetails.address,
-        note: shippingDetails.note || '',
-        cartItems,
-        totalPrice: totalPrice,
-        paymentMethod: 'WhatsApp',
-      };
-
-      let message = `*New Order Details*\n\n`;
-
-      message += `*Customer Details:*\n`;
-      message += `Name: ${shippingDetails.name}\n`;
-      message += `Phone: ${shippingDetails.number}\n`;
-      message += `Address: ${shippingDetails.address}\n`;
-      if (shippingDetails.note) {
-        message += `Note: ${shippingDetails.note}\n`;
-      }
-      message += `\n*Products:*\n`;
-      cartItems.forEach((item, index) => {
-        const product = item?.productId || {};
-        const name = product?.productName || item?.name || 'Item';
-        const qty = item?.quantity || 1;
-        const price = product?.sellingPrice || item?.price || 0;
-
-        const productLink = `${window.location.origin}/product/${product?._id || item?._id}`;
-
-        message += `${index + 1}. ${name}\n   Qty: ${qty} | Price: ${displayNARCurrency(price * qty)}\n   Link: ${productLink}\n`;
-      });
-
-      message += `\n*Total Amount:* ${displayNARCurrency(totalPrice)}\n`;
-
-      const encodedMessage = encodeURIComponent(message);
-      const whatsappUrl = `https://wa.me/2348138932251?text=${encodedMessage}`;
-
-      const response = await fetch(SummaryApi.checkout.url, {
-        method: SummaryApi.checkout.method,
+      const response = await fetch(SummaryApi.payment.url, {
+        method: SummaryApi.payment.method,
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          cartItems,
+          shippingDetails,
+        }),
       });
 
       const data = await response.json();
-      if (!response.ok) throw new Error(data.message || 'Failed to process order');
 
-      if (!user) {
-        clearLocalCart();
-        toast.success('Your order has been placed! Redirecting to WhatsApp...');
-        window.location.href = whatsappUrl;
-        return;
+      if (data.success && data.data?.link) {
+        window.location.href = data.data.link;
+      } else {
+        toast.error(data.message || 'Failed to initiate checkout');
+        setIsLoading(false);
       }
-
-      toast.success('Your order has been recorded! Redirecting to WhatsApp...');
-      fetchUserAddToCart().catch((error) => {
-        console.error('Error refreshing cart after WhatsApp checkout:', error);
-      });
-
-      navigate('/order', { replace: true });
-      window.location.href = whatsappUrl;
     } catch (error) {
-      console.error('Error during WhatsApp checkout:', error);
-      toast.error('Error processing your order. Please try again.');
-    } finally {
+      console.error('Error initiating checkout:', error);
+      toast.error('Error processing checkout. Please try again.');
       setIsLoading(false);
     }
   };
@@ -285,7 +197,6 @@ const Checkout = () => {
       </div>
 
       <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
-        {/* Left: shipping + items */}
         <div className="w-full max-w-3xl space-y-10">
           <section className="border-2 border-slate-100 bg-white p-6 sm:p-8">
             <h2 className="mb-6 text-xs font-black uppercase tracking-[0.3em] text-slate-950 border-b-2 border-slate-950 pb-2">
@@ -298,6 +209,15 @@ const Checkout = () => {
                 value={shippingDetails.name}
                 onChange={handleChange}
                 placeholder="Full Name"
+                required
+                className={inputClass}
+              />
+              <input
+                type="email"
+                name="email"
+                value={shippingDetails.email}
+                onChange={handleChange}
+                placeholder="Email Address"
                 required
                 className={inputClass}
               />
@@ -387,7 +307,6 @@ const Checkout = () => {
           </section>
         </div>
 
-        {/* Right: order summary */}
         <div className="w-full max-w-sm lg:mt-0">
           <div className="border-2 border-slate-900 bg-white p-8 lg:sticky lg:top-28">
             <h2 className="mb-6 border-b-2 border-slate-950 pb-2 text-xs font-black uppercase tracking-[0.3em] text-slate-950">
@@ -412,16 +331,16 @@ const Checkout = () => {
 
             <button
               type="button"
-              className={`w-full bg-green-600 py-5 text-sm font-black uppercase tracking-[0.2em] text-white transition-colors hover:bg-green-700 shadow-[0_12px_28px_rgba(15,23,42,0.1)] ${
+              className={`w-full bg-slate-950 py-5 text-sm font-black uppercase tracking-[0.2em] text-white transition-colors hover:bg-orange-600 shadow-[0_12px_28px_rgba(15,23,42,0.1)] ${
                 isLoading ? 'cursor-not-allowed opacity-50' : ''
               }`}
-              onClick={handleWhatsAppCheckout}
+              onClick={handleCheckout}
               disabled={isLoading}
-              data-gtm="checkout-whatsapp"
+              data-gtm="checkout"
               data-cart-items={totalQty}
               data-cart-total={totalPrice}
             >
-              Checkout via WhatsApp
+              Checkout
             </button>
 
             <button
@@ -431,10 +350,6 @@ const Checkout = () => {
             >
               ← Back to Cart
             </button>
-
-            <p className="mt-4 text-center text-[9px] font-bold uppercase tracking-widest text-slate-400">
-              Complete your order on WhatsApp
-            </p>
           </div>
         </div>
       </div>

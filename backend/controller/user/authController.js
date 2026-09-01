@@ -8,7 +8,7 @@ const isProdLike =
 
 const frontendUrl =
   process.env.FRONTEND_URL ||
-  (isProdLike ? 'https://www.wifmart.com' : 'http://localhost:5173');
+  (isProdLike ? 'https://www.teepec.com' : 'http://localhost:5173');
 
 const googleAuth = passport.authenticate('google', {
   scope: ['profile', 'email'],

@@ -10,11 +10,11 @@ services:
       - key: NODE_ENV
         value: production
       - key: BACKEND_URL
-        value: https://preorder-g9ne.onrender.com
+        value: https://teepec.onrender.com
       - key: FRONTEND_URL
-        value: https://www.wifmart.com
+        value: https://www.teepec.com
       - key: CORS_ORIGINS
-        value: https://www.wifmart.com,https://wifmart.com,https://wifmart.vercel.app,https://preorder-g9ne.onrender.com
+        value: https://www.teepec.com,https://teepec.com,https://teepec.onrender.com
       - key: MONGODB_URI
         sync: false
       - key: JWT_SECRET
@@ -27,9 +27,11 @@ services:
         sync: false
       - key: MAILTRAP_ENDPOINT
         sync: false
-      - key: FLW_PUBLIC_KEY
+      - key: ENABLE_ONLINE_PAYMENT
+        value: "true"
+      - key: FLUTTERWAVE_PUBLIC_KEY_LIVE
         sync: false
-      - key: FLW_SECRET_KEY
+      - key: FLUTTERWAVE_SECRET_KEY_LIVE
         sync: false
-      - key: FLW_ENCRYPTION_KEY
+      - key: FLUTTERWAVE_SECRET_HASH_LIVE
         sync: false
